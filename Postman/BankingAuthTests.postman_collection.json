@@ -1,0 +1,851 @@
+{
+  "info": {
+    "_collection_link": "https://go.postman.co/collection/60065192-93c44517-dce5-41c2-ac06-98406303189f?source=collection_link",
+    "_exporter_id": "60065192",
+    "_postman_id": "93c44517-dce5-41c2-ac06-98406303189f",
+    "name": "Banking Auth Tests",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "item": [
+        {
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "const body = pm.response.json();",
+                  "pm.test(\"User is authenticated\", function () {",
+                  "    pm.expect(body.authenticated).to.be.true;",
+                  "});",
+                  "pm.test(\"User is authorized\", function () {",
+                  "    pm.expect(body.user).to.eql(pm.environment.get(\"validUser\"));",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "Korrekte Zugangsdaten",
+          "request": {
+            "auth": {
+              "basic": [
+                {
+                  "key": "username",
+                  "type": "string",
+                  "value": "{{validUser}}"
+                },
+                {
+                  "key": "password",
+                  "type": "string",
+                  "value": "{{validPass}}"
+                }
+              ],
+              "type": "basic"
+            },
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{orgUrl}}"
+              ],
+              "path": [
+                "basic-auth",
+                "{{validUser}}",
+                "{{validPass}}"
+              ],
+              "raw": "{{orgUrl}}/basic-auth/{{validUser}}/{{validPass}}"
+            }
+          },
+          "response": []
+        },
+        {
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 401\", function () {",
+                  "    pm.response.to.have.status(401);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "Basic Auth - Invalid Password",
+          "request": {
+            "auth": {
+              "basic": [
+                {
+                  "key": "username",
+                  "type": "string",
+                  "value": "{{validPass}}"
+                },
+                {
+                  "key": "password",
+                  "type": "string",
+                  "value": "{{auth_password_0tsv}}"
+                }
+              ],
+              "type": "basic"
+            },
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{orgUrl}}"
+              ],
+              "path": [
+                "basic-auth",
+                "{{validUser}}",
+                "{{validPass}}"
+              ],
+              "raw": "{{orgUrl}}/basic-auth/{{validUser}}/{{validPass}}"
+            }
+          },
+          "response": []
+        },
+        {
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 401\", function () {",
+                  "    pm.response.to.have.status(401);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "Basic Auth - Invalid Username",
+          "request": {
+            "auth": {
+              "basic": [
+                {
+                  "key": "password",
+                  "type": "string",
+                  "value": "{{validPass}}"
+                },
+                {
+                  "key": "username",
+                  "type": "string",
+                  "value": "hacker"
+                }
+              ],
+              "type": "basic"
+            },
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{orgUrl}}"
+              ],
+              "path": [
+                "basic-auth",
+                "{{validUser}}",
+                "{{validPass}}"
+              ],
+              "raw": "{{orgUrl}}/basic-auth/{{validUser}}/{{validPass}}"
+            }
+          },
+          "response": []
+        },
+        {
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 401\", function () {",
+                  "    pm.response.to.have.status(401);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "Basic Auth - Missing Header",
+          "request": {
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{orgUrl}}"
+              ],
+              "path": [
+                "basic-auth",
+                "{{validUser}}",
+                "{{validPass}}"
+              ],
+              "raw": "{{orgUrl}}/basic-auth/{{validUser}}/{{validPass}}"
+            }
+          },
+          "response": []
+        },
+        {
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Statuscode ist 401\", function () {",
+                  "    pm.response.to.have.status(401);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "Basic Auth - Empty Password",
+          "request": {
+            "auth": {
+              "basic": [
+                {
+                  "key": "username",
+                  "type": "string",
+                  "value": "{{validUser}}"
+                }
+              ],
+              "type": "basic"
+            },
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{orgUrl}}"
+              ],
+              "path": [
+                "basic-auth",
+                "{{validUser}}",
+                "{{validPass}}"
+              ],
+              "raw": "{{orgUrl}}/basic-auth/{{validUser}}/{{validPass}}"
+            }
+          },
+          "response": []
+        },
+        {
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Statuscode ist 401\", function () {",
+                  "    pm.response.to.have.status(401);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "Basic Auth - Invalid Base64",
+          "request": {
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Basic InvalidBase64Text"
+              }
+            ],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{orgUrl}}"
+              ],
+              "path": [
+                "basic-auth",
+                "{{validUser}}",
+                "{{validPass}}"
+              ],
+              "raw": "{{orgUrl}}/basic-auth/{{validUser}}/{{validPass}}"
+            }
+          },
+          "response": []
+        }
+      ],
+      "name": "Basic Auth"
+    },
+    {
+      "item": [
+        {
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "const body = pm.response.json();",
+                  "pm.test(\"Token is valid\", function () {",
+                  "    pm.expect(body.token).to.eql(pm.environment.get(\"bearerToken\"));",
+                  "});",
+                  "pm.test(\"User is authenticated\", function () {",
+                  "    pm.expect(body.authenticated).to.eql(true);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "Bearer - Valid Token",
+          "request": {
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{bearerToken}}"
+                }
+              ],
+              "type": "bearer"
+            },
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{orgUrl}}"
+              ],
+              "path": [
+                "bearer"
+              ],
+              "raw": "{{orgUrl}}/bearer"
+            }
+          },
+          "response": []
+        },
+        {
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 401\", function () {",
+                  "    pm.response.to.have.status(401);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "Missing Header",
+          "request": {
+            "auth": {
+              "type": "bearer"
+            },
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{orgUrl}}"
+              ],
+              "path": [
+                "bearer"
+              ],
+              "raw": "{{orgUrl}}/bearer"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Wrong Scheme",
+          "request": {
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token ={{bearerToken}}"
+              }
+            ],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{orgUrl}}"
+              ],
+              "path": [
+                "bearer"
+              ],
+              "raw": "{{orgUrl}}/bearer"
+            }
+          },
+          "response": []
+        },
+        {
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Statuscode ist 401\", function () {",
+                  "    pm.response.to.have.status(401);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "Empty Token",
+          "request": {
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer"
+              }
+            ],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{orgUrl}}"
+              ],
+              "path": [
+                "bearer"
+              ],
+              "raw": "{{orgUrl}}/bearer"
+            }
+          },
+          "response": []
+        }
+      ],
+      "name": "Bearer Token"
+    },
+    {
+      "item": [
+        {
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "const body = pm.response.json();",
+                  "pm.test(\"Header 'X-Api-Key' is present\", function () {",
+                  "    pm.expect(body.headers[\"X-Api-Key\"]).to.be.exist;",
+                  "}); ",
+                  ""
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "Valid Header",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apiKey}}"
+              }
+            ],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{orgUrl}}"
+              ],
+              "path": [
+                "headers"
+              ],
+              "raw": "{{orgUrl}}/headers"
+            }
+          },
+          "response": []
+        },
+        {
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Statuscode ist 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const body = pm.response.json();",
+                  "",
+                  "pm.test(\"API Key Header fehlt\", function () {",
+                  "    pm.expect(body.headers[\"X-Api-Key\"]).to.not.exist;",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "Missing Header",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{orgUrl}}"
+              ],
+              "path": [
+                "headers"
+              ],
+              "raw": "{{orgUrl}}/headers"
+            }
+          },
+          "response": []
+        }
+      ],
+      "name": "API Key"
+    },
+    {
+      "item": [],
+      "name": "JWT"
+    },
+    {
+      "item": [],
+      "name": "OAuth2"
+    },
+    {
+      "item": [
+        {
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Statuscode ist 401\", function () {",
+                  "    pm.response.to.have.status(401);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "Empty Token Copy",
+          "request": {
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer"
+              }
+            ],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{orgUrl}}"
+              ],
+              "path": [
+                "bearer"
+              ],
+              "raw": "{{orgUrl}}/bearer"
+            }
+          },
+          "response": []
+        },
+        {
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 401\", function () {",
+                  "    pm.response.to.have.status(401);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "Basic Auth - Invalid Password",
+          "request": {
+            "auth": {
+              "basic": [
+                {
+                  "key": "username",
+                  "type": "string",
+                  "value": "{{validPass}}"
+                },
+                {
+                  "key": "password",
+                  "type": "string",
+                  "value": "{{auth_password_0tsv}}"
+                }
+              ],
+              "type": "basic"
+            },
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{orgUrl}}"
+              ],
+              "path": [
+                "basic-auth",
+                "{{validUser}}",
+                "{{validPass}}"
+              ],
+              "raw": "{{orgUrl}}/basic-auth/{{validUser}}/{{validPass}}"
+            }
+          },
+          "response": []
+        },
+        {
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 401\", function () {",
+                  "    pm.response.to.have.status(401);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "Basic Auth - Invalid Username",
+          "request": {
+            "auth": {
+              "basic": [
+                {
+                  "key": "username",
+                  "type": "string",
+                  "value": "hacker"
+                },
+                {
+                  "key": "password",
+                  "type": "string",
+                  "value": "{{validPass}}"
+                }
+              ],
+              "type": "basic"
+            },
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{orgUrl}}"
+              ],
+              "path": [
+                "basic-auth",
+                "{{validUser}}",
+                "{{validPass}}"
+              ],
+              "raw": "{{orgUrl}}/basic-auth/{{validUser}}/{{validPass}}"
+            }
+          },
+          "response": []
+        },
+        {
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 401\", function () {",
+                  "    pm.response.to.have.status(401);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "Basic Auth - Missing Header",
+          "request": {
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{orgUrl}}"
+              ],
+              "path": [
+                "basic-auth",
+                "{{validUser}}",
+                "{{validPass}}"
+              ],
+              "raw": "{{orgUrl}}/basic-auth/{{validUser}}/{{validPass}}"
+            }
+          },
+          "response": []
+        },
+        {
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Statuscode ist 401\", function () {",
+                  "    pm.response.to.have.status(401);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "Basic Auth - Empty Password",
+          "request": {
+            "auth": {
+              "basic": [
+                {
+                  "key": "username",
+                  "type": "string",
+                  "value": "{{validUser}}"
+                }
+              ],
+              "type": "basic"
+            },
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{orgUrl}}"
+              ],
+              "path": [
+                "basic-auth",
+                "{{validUser}}",
+                "{{validPass}}"
+              ],
+              "raw": "{{orgUrl}}/basic-auth/{{validUser}}/{{validPass}}"
+            }
+          },
+          "response": []
+        },
+        {
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Statuscode ist 401\", function () {",
+                  "    pm.response.to.have.status(401);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "Basic Auth - Invalid Base64",
+          "request": {
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Basic InvalidBase64Text"
+              }
+            ],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{orgUrl}}"
+              ],
+              "path": [
+                "basic-auth",
+                "{{validUser}}",
+                "{{validPass}}"
+              ],
+              "raw": "{{orgUrl}}/basic-auth/{{validUser}}/{{validPass}}"
+            }
+          },
+          "response": []
+        },
+        {
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 401\", function () {",
+                  "    pm.response.to.have.status(401);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "Missing Header",
+          "request": {
+            "auth": {
+              "type": "bearer"
+            },
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{orgUrl}}"
+              ],
+              "path": [
+                "bearer"
+              ],
+              "raw": "{{orgUrl}}/bearer"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Wrong Scheme",
+          "request": {
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Token ={{bearerToken}}"
+              }
+            ],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{orgUrl}}"
+              ],
+              "path": [
+                "bearer"
+              ],
+              "raw": "{{orgUrl}}/bearer"
+            }
+          },
+          "response": []
+        },
+        {
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Statuscode ist 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const body = pm.response.json();",
+                  "",
+                  "pm.test(\"API Key Header fehlt\", function () {",
+                  "    pm.expect(body.headers[\"X-Api-Key\"]).to.not.exist;",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "name": "Missing Header",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{orgUrl}}"
+              ],
+              "path": [
+                "headers"
+              ],
+              "raw": "{{orgUrl}}/headers"
+            }
+          },
+          "response": []
+        }
+      ],
+      "name": "Negativtests"
+    }
+  ]
+}
