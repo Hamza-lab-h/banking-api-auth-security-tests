@@ -1,0 +1,27 @@
+# Node.js
+node_modules/
+
+# Newman Reports
+reports/*.html
+reports/*.json
+reports/*.xml
+
+# Secrets
+.env
+.env.*
+
+# VS Code
+.vscode/
+
+# JetBrains
+.idea/
+
+# Logs
+*.log
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# Mac
+.DS_Store
